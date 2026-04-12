@@ -1,0 +1,18 @@
+{
+  "foam.edit.linkReferenceDefinitions": "off",
+  "foam.openDailyNote.directory": "wiki",
+  "foam.files.newNotePath": "wiki",
+  "editor.wordWrap": "on",
+  "editor.minimap.enabled": false,
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "[markdown]": {
+    "editor.defaultFormatter": "yzhang.markdown-all-in-one",
+    "editor.wordWrap": "on",
+    "editor.quickSuggestions": {
+      "other": true,
+      "comments": false,
+      "strings": false
+    }
+  }
+}
