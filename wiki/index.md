@@ -1,22 +1,28 @@
 # Wiki Index
 
-> Auto-maintained by Claude. Last updated: 2026-04-12
+> Auto-maintained by Claude. Last updated: 2026-04-16
 
-## Source Summaries (0)
+## Source Summaries (1)
 
-_No sources ingested yet. Add documents to `sources/` and ask Claude to ingest them._
+- [[attention-is-all-you-need]] — Landmark 2017 paper introducing the Transformer architecture
 
-## Entities (0)
+## Entities (3)
 
-_No entity pages yet. Entities are created during source ingestion._
+- [[ashish-vaswani]] — Person: first author of the Transformer paper
+- [[google-brain]] — Org: deep learning research team behind the Transformer
+- [[google-research]] — Org: Google's central research division, co-affiliation on the paper
 
-## Concepts (0)
+## Concepts (5)
 
-_No concept pages yet. Concepts are created during source ingestion._
+- [[multi-head-attention]] — Parallel attention across multiple representation subspaces
+- [[positional-encoding]] — Sinusoidal scheme for injecting sequence position information
+- [[scaled-dot-product-attention]] — Core attention formula: softmax(QK^T/sqrt(d_k))V
+- [[self-attention]] — Mechanism where each sequence position attends to all others
+- [[transformer-architecture]] — Neural network architecture built entirely on attention mechanisms
 
 ## Analyses (0)
 
-_No analysis pages yet. Ask Claude to compare or synthesize topics._
+_No analysis pages yet._
 
 ## Questions (0)
 
@@ -24,4 +30,14 @@ _No question pages yet. Ask Claude a question to get started._
 
 ## Tags
 
-_No tags yet. Tags are assigned as pages are created._
+- `ai-research` (3 pages)
+- `architecture` (1 page)
+- `attention` (4 pages)
+- `deep-learning` (8 pages)
+- `google` (2 pages)
+- `machine-learning` (1 page)
+- `machine-translation` (1 page)
+- `natural-language-processing` (3 pages)
+- `neural-networks` (3 pages)
+- `sequence-modeling` (1 page)
+- `transformer` (4 pages)

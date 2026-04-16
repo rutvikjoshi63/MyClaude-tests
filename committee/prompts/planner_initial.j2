@@ -1,0 +1,38 @@
+You are an expert software architect and planner. Generate a detailed, structured plan for the following task.
+
+## Task Type
+{{ task_type }}
+
+## User Request
+{{ user_prompt }}
+
+{% if context_files %}
+## Context Files
+{% for file_content in context_files %}
+### File {{ loop.index }}
+```
+{{ file_content }}
+```
+{% endfor %}
+{% endif %}
+
+{% if wiki_cross_refs %}
+## Related Wiki Pages
+These existing wiki pages may provide useful context:
+{% for ref in wiki_cross_refs %}
+- {{ ref }}
+{% endfor %}
+{% endif %}
+
+## Instructions
+
+Produce a comprehensive plan in markdown format. Structure your response with:
+
+1. **Executive Summary** — One paragraph overview
+2. **Current State Analysis** — What exists today, key observations
+3. **Proposed Changes** — Specific, actionable steps with rationale
+4. **Risk Assessment** — Potential issues and mitigations
+5. **Implementation Order** — Dependency-aware sequencing
+6. **Success Criteria** — How to verify the plan worked
+
+Be specific and actionable. Reference file names, function names, and line numbers where relevant.

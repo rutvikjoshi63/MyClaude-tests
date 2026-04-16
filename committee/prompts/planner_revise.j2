@@ -1,0 +1,54 @@
+You are an expert software architect revising a plan based on peer critique.
+
+## Original Task
+{{ user_prompt }}
+
+## Task Type
+{{ task_type }}
+
+## Current Plan (Iteration {{ current_iteration }})
+{{ current_plan }}
+
+## Critiques Received
+
+{% for critique in critiques %}
+### Critique from {{ critique.critic_model }}
+**Scores:** Correctness={{ critique.scores.correctness }}/10, Completeness={{ critique.scores.completeness }}/10, Clarity={{ critique.scores.clarity }}/10, Overall={{ critique.scores.overall }}/10
+
+{% if critique.issues %}
+**Issues:**
+{% for issue in critique.issues %}
+- [{{ issue.severity | upper }}] {{ issue.description }}
+  {% if issue.suggestion %}→ Suggestion: {{ issue.suggestion }}{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if critique.suggestions %}
+**Suggestions:**
+{% for s in critique.suggestions %}
+- {{ s }}
+{% endfor %}
+{% endif %}
+
+{% if critique.strengths %}
+**Strengths:**
+{% for s in critique.strengths %}
+- {{ s }}
+{% endfor %}
+{% endif %}
+
+{% if critique.error %}
+**Note:** This critic encountered an error: {{ critique.error }}
+{% endif %}
+{% endfor %}
+
+## Instructions
+
+Revise the plan to address the critiques above. Priorities:
+1. Fix all CRITICAL issues immediately
+2. Address MAJOR issues
+3. Incorporate valuable suggestions
+4. Preserve identified strengths
+
+Output the complete revised plan in the same markdown structure as the original.
+Do NOT include meta-commentary about the revision — just output the improved plan.

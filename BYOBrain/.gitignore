@@ -1,0 +1,11 @@
+# BYOBrain — per-repo config (generated, contains local paths)
+BRAIN.md
+CLAUDE.md
+GEMINI.md
+.agent_state
+
+# Generated files
+node_modules/
+build/
+coverage/
+.DS_Store
