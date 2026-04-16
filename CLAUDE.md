@@ -5,6 +5,81 @@
 
 ---
 
+## 0. Quick Start
+
+### Prerequisites
+
+- Python 3.12+
+- Node.js 18+ (for BYOBrain MCP server)
+- API keys for Anthropic, Google AI, and OpenAI
+
+### Setup
+
+```bash
+# Install Python dependencies
+pip install -e ".[dev]"
+
+# Configure API keys
+cp .env.example .env
+# Edit .env with your actual keys:
+#   ANTHROPIC_API_KEY=sk-ant-...
+#   GOOGLE_API_KEY=AIza...
+#   OPENAI_API_KEY=sk-...
+```
+
+### Committee of LLMs — Usage
+
+The `committee` CLI runs a multi-model deliberation pipeline: Claude plans, Gemini + GPT critique in parallel, then results are synthesized into wiki analysis pages.
+
+```bash
+# Code review
+committee "Review the authentication flow in auth.py"
+
+# Architecture planning with context files
+committee "Plan the migration to async handlers" \
+  --task-type architecture-plan \
+  --context-file src/handlers.py
+
+# Dry run (no wiki writes)
+committee "Refactor the database layer" --dry-run --verbose
+```
+
+| Flag | Description |
+|------|-------------|
+| `--task-type` | `code-review` (default), `architecture-plan`, `implementation-plan` |
+| `--context-file` | Path to file(s) to include as context (repeatable) |
+| `--dry-run` | Run deliberation but don't write wiki files |
+| `--verbose` | Show detailed progress |
+
+### BYOBrain — MCP Server
+
+BYOBrain provides persistent project memory as an MCP server.
+
+```bash
+cd BYOBrain
+npm install
+# Register as an MCP server in your Claude/editor config
+```
+
+### Running Tests
+
+```bash
+pytest tests/ -v --cov=committee --cov-report=term-missing
+```
+
+### Environment Variables
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `ANTHROPIC_API_KEY` | — | Required |
+| `GOOGLE_API_KEY` | — | Required |
+| `OPENAI_API_KEY` | — | Required |
+| `COMMITTEE_MAX_ITERATIONS` | `3` | Max deliberation loops |
+| `COMMITTEE_CONSENSUS_THRESHOLD` | `8` | Score threshold for consensus |
+| `COMMITTEE_DEGRADED_THRESHOLD` | `7` | Threshold when one critic fails |
+
+---
+
 ## 1. Overview
 
 ### Architecture
